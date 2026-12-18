@@ -13,20 +13,18 @@ jobs:
 
     steps:
       - name: Hent prosjektet
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Sett opp Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
-          cache: npm
+          node-version: 22
 
       - name: Installer pakker
-        run: npm ci
+        run: npm install
 
       - name: Kjør tester
         run: npm test --if-present
 
       - name: Bygg chess.him
         run: npm run build
-
